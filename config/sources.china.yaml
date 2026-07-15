@@ -1,0 +1,81 @@
+# 中国数字贸易与数据跨境流动政策数据源
+# 国内数据源无需代理，优先级最高。
+sources:
+  - id: mofcom_digital
+    name: 商务部电子商务司
+    jurisdiction: China
+    type: policy_page
+    enabled: true
+    url: http://dzsws.mofcom.gov.cn/
+    reliability: high
+    notes: 商务部电子商务和信息化司，主管电子商务政策。
+
+  - id: cac_data_crossborder
+    name: 国家互联网信息办公室
+    jurisdiction: China
+    type: news_listing
+    enabled: true
+    url: http://www.cac.gov.cn/
+    link_pattern: /
+    link_keywords:
+      - 数据
+      - 跨境
+      - 个人信息
+      - 人工智能
+      - 算法
+      - 平台
+      - 安全
+      - 数字
+      - 网络
+      - 互联网
+      - 监管
+      - 执法
+      - 合规
+      - 出境
+      - 评估
+      - 通报
+      - 约谈
+      - 通知
+      - 公告
+      - 标准
+      - 指南
+      - 规范
+      - 治理
+      - 保护
+      - 数字经济
+      - 数据要素
+      - 生成式
+      - 模型
+      - 清朗
+      - 网信
+    reliability: high
+    notes: 网信办发布数据出境安全评估、标准合同备案、个人信息保护等政策。
+
+  - id: tc260_standards
+    name: 全国信息安全标准化技术委员会
+    jurisdiction: China
+    type: news_listing
+    enabled: true
+    url: https://www.tc260.org.cn/
+    link_pattern: /portal/
+    reliability: high
+    notes: 信安标委发布数据安全、个人信息保护等技术标准。news_listing 抓取 /portal/ 路径下的文章和标准详情页。
+
+  - id: mofcom_wto
+    name: 商务部世贸司
+    jurisdiction: China
+    type: policy_page
+    enabled: false
+    url: http://sms.mofcom.gov.cn/
+    reliability: high
+    notes: 涉及中国在 WTO 电子商务谈判立场。默认禁用。
+
+  - id: chinawto_digital
+    name: 中国WTO事务中心
+    jurisdiction: China
+    type: news_listing
+    enabled: false
+    url: http://chinawto.mofcom.gov.cn/article/ap/
+    link_pattern: /article/ap/
+    reliability: high
+    notes: 商务部下属 WTO 事务中心。需验证页面结构是否适合 news_listing 抓取，默认禁用。

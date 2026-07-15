@@ -1,0 +1,43 @@
+# 国际组织数字贸易数据源
+# 注意：WTO、OECD、UNCTAD 等域名在中国大陆网络环境下可能遇到：
+#   - SSL 握手被干扰（GFW RST 注入）
+#   - 反爬虫拦截（403 Forbidden）
+# 建议配置本地代理（如 Clash/V2Ray）后再启用。
+sources:
+  - id: wto_ecommerce
+    name: WTO E-Commerce News
+    jurisdiction: International
+    type: news_listing
+    enabled: true
+    url: https://www.wto.org/english/news_e/archive_e/ecom_arc_e.htm
+    link_pattern: /english/news_e/
+    filter_keywords: false
+    reliability: high
+    notes: WTO 电子商务新闻归档页。不过滤关键词（该页面所有链接均与数字贸易相关）。需要代理访问。
+
+  - id: wto_digital_trade_portal
+    name: WTO Digital Trade Portal
+    jurisdiction: International
+    type: policy_page
+    enabled: false
+    url: https://www.wto.org/english/tratop_e/ecom_e/ecom_e.htm
+    reliability: high
+    notes: WTO 电子商务与数字技术主题门户。更新不频繁，默认禁用。
+
+  - id: unctad_digital
+    name: UNCTAD Digital Economy
+    jurisdiction: International
+    type: policy_page
+    enabled: false
+    url: https://unctad.org/topic/ecommerce-and-digital-economy
+    reliability: high
+    notes: UNCTAD 电子商务页面。SSL 连接不稳定（GFW 干扰），默认禁用。需代理。
+
+  - id: oecd_digital_economy
+    name: OECD Digital Economy Outlook
+    jurisdiction: International
+    type: policy_page
+    enabled: false
+    url: https://www.oecd.org/en/topics/digital-economy.html
+    reliability: high
+    notes: OECD 对爬虫返回 403。需高级浏览器伪装，默认禁用。

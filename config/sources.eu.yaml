@@ -1,0 +1,55 @@
+sources:
+  - id: eurlex_rss
+    name: EU Publications Office Cellar RSS
+    jurisdiction: EU
+    type: cellar_rss
+    enabled: false
+    url: http://publications.europa.eu/webapi/notification/ingestion
+    reliability: high
+    notes: Disabled by default because the official ingestion feed often returns templated titles such as $item.title, which is not useful for first-version journal writing.
+
+  - id: commission_digital_trade
+    name: European Commission Digital Trade
+    jurisdiction: EU
+    type: policy_page
+    enabled: true
+    url: https://policy.trade.ec.europa.eu/help-exporters-and-importers/accessing-markets/goods-and-services/digital-trade_en
+    reliability: high
+    notes: DG Trade policy page for digital trade.
+
+  - id: eu_digital_strategy_news
+    name: Shaping Europe's Digital Future
+    jurisdiction: EU
+    type: news_listing
+    enabled: true
+    url: https://digital-strategy.ec.europa.eu/en/news
+    link_pattern: /en/news/
+    link_keywords:
+      - digital
+      - data
+      - AI
+      - platform
+      - cybersecurity
+      - DSA
+      - DMA
+      - GDPR
+      - Data Act
+      - AI Act
+      - cloud
+      - semiconductor
+      - telecom
+      - e-commerce
+      - cross-border
+      - governance
+      - enforcement
+    reliability: high
+    notes: Digital policy news from the European Commission.
+
+  - id: commission_press_corner
+    name: European Commission Press Corner
+    jurisdiction: EU
+    type: policy_page
+    enabled: false
+    url: https://ec.europa.eu/commission/presscorner/home/en
+    reliability: high
+    notes: Disabled by default because the generic Press Corner home page is noisy and often fails TLS via local proxies.

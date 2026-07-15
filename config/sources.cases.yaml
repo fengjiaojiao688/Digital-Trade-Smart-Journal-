@@ -1,0 +1,76 @@
+# 法律案件与纠纷数据库
+# 搜索与数字贸易议题相关的真实法律案件、仲裁裁决和执法案例
+sources:
+  # --- 中国（可直接访问） ---
+  - id: mofcom_trade_remedy
+    name: 商务部贸易救济调查局
+    jurisdiction: China
+    type: news_listing
+    enabled: true
+    url: http://trb.mofcom.gov.cn/
+    link_pattern: /art/
+    filter_keywords: false
+    reliability: high
+    notes: 商务部反倾销、反补贴、保障措施案件公告。不过滤关键词（页面本身就是贸易救济案件列表）。
+
+  # --- 欧盟 ---
+  - id: ec_dsa_enforcement
+    name: EU DSA Enforcement
+    jurisdiction: EU
+    type: news_listing
+    enabled: true
+    url: https://digital-strategy.ec.europa.eu/en/policies/dsa-enforcement
+    link_pattern: /en/
+    reliability: high
+    notes: 欧盟 DSA 执法行动页面。列出平台处罚和调查。需要代理。
+
+  # --- 以下数据库因网络/技术原因暂时禁用 ---
+  - id: unctad_isds
+    name: UNCTAD ISDS Navigator
+    jurisdiction: International
+    type: case_listing
+    enabled: false
+    url: https://investmentpolicy.unctad.org/investment-dispute-settlement
+    link_pattern: /investment-dispute-settlement/cases/
+    reliability: high
+    notes: 数据通过 JavaScript 动态加载，无法静态抓取。需要分析 API 端点后重新接入。
+
+  - id: wto_disputes
+    name: WTO Dispute Settlement
+    jurisdiction: International
+    type: case_listing
+    enabled: false
+    url: https://www.wto.org/english/tratop_e/dispu_e/dispu_e.htm
+    link_pattern: /english/tratop_e/dispu_e/cases_e/
+    reliability: high
+    notes: SSL 连接被 GFW 干扰，即使用代理也不稳定。暂时禁用。
+
+  - id: curia_eu
+    name: CURIA — CJEU Case Law
+    jurisdiction: EU
+    type: case_listing
+    enabled: false
+    url: https://curia.europa.eu/juris/recherche.jsf?language=en
+    link_pattern: ""
+    reliability: high
+    notes: 需要表单 POST 搜索，不支持简单的 GET 请求。后续需要升级为搜索式抓取。
+
+  - id: ftc_cases
+    name: FTC Cases & Proceedings
+    jurisdiction: United States
+    type: case_listing
+    enabled: false
+    url: https://www.ftc.gov/enforcement/cases-proceedings
+    link_pattern: /enforcement/
+    reliability: high
+    notes: 美国网站 SSL 连接不稳定（GFW 干扰）。需要高质量代理。
+
+  - id: chinacourt_wenshu
+    name: 中国裁判文书网
+    jurisdiction: China
+    type: case_listing
+    enabled: false
+    url: https://wenshu.court.gov.cn/
+    link_pattern: ""
+    reliability: high
+    notes: 有 CAPTCHA 和反爬保护，无法自动抓取。可作为人工查询通道。

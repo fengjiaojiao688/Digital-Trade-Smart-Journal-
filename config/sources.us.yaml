@@ -1,0 +1,24 @@
+# 美国数字贸易政策数据源
+# 注意：ustr.gov 在中国大陆网络环境下访问极不稳定：
+#   - 不带 www 前缀：GFW SSL RST 注入 → SSL EOF
+#   - 带 www 前缀：有时能通，但 Cloudflare WAF 会拦截爬虫 → 403
+# 建议仅在配置高质量代理后启用。
+sources:
+  - id: ustr_press_releases
+    name: USTR Press Releases
+    jurisdiction: United States
+    type: news_listing
+    enabled: false
+    url: https://www.ustr.gov/about-us/policy-offices/press-office/press-releases
+    link_pattern: /press-releases/
+    reliability: high
+    notes: GFW SSL 干扰 + Cloudflare WAF。需高质量代理。默认禁用。
+
+  - id: usitc_digital
+    name: USITC Digital Trade Reports
+    jurisdiction: United States
+    type: policy_page
+    enabled: false
+    url: https://www.usitc.gov/research_and_analysis/trade_shifts_2019/digital_trade.htm
+    reliability: high
+    notes: SSL 连接不稳定（GFW 干扰）。默认禁用。
